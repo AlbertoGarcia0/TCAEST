@@ -237,8 +237,10 @@ async function startTest() {
                     <ul>
                         ${question.respuestas.map((answer, index) => `
                             <li>
-                                <input type="radio" name="q${i}" value="${index}">
-                                ${answer}
+                                <label class="option">
+                                    <input type="radio" name="q${i}" value="${index}">
+                                    <span>${answer}</span>
+                                </label>
                             </li>
                         `).join('')}
                     </ul>
@@ -280,8 +282,7 @@ async function startTest() {
             }
         }, 1000);
     
-        // Llamar a la función para actualizar el reloj flotante
-        updateFloatingClock();
+        window.scrollTo(0, 0);
         // Aquí puedes implementar la lógica para el temporizador si es necesario
     } catch (error) {
         console.error(error);
@@ -312,7 +313,8 @@ function updateFloatingClock() {
         const secondsRemaining = getCurrentTimeRemaining();
 
         // Mostrar el tiempo restante formateado
-        countdownElement.textContent = formatTime(secondsRemaining);
+        const answered = document.querySelectorAll('#quiz input:checked').length;
+        countdownElement.textContent = `⏱ ${formatTime(secondsRemaining)} · ${answered}/${testQuestions.length} respondidas`;
     } else {
         // Si no hay un test en progreso, ocultar el reloj flotante
         floatingClock.textContent = "";
@@ -370,10 +372,15 @@ function generateResults() {
 
     let resultsHTML = `
         <h2>Resultados</h2>
-        <p>Puntuación: ${nota}</p>
-        <p>Preguntas bien respondidas: ${score}</p>
-        <p>Respuestas incorrectas: ${wrong}</p>
-        <p>Preguntas sin responder: ${unanswered}</p>
+        <div class="score">
+            <span class="score-value ${nota >= 5 ? 'pass' : 'fail'}">${nota.toFixed(2)}</span>
+            <span class="score-label">sobre 10 · ${nota >= 5 ? 'Aprobado' : 'Suspenso'}</span>
+        </div>
+        <div class="stats">
+            <div class="stat ok"><strong>${score}</strong><span>Correctas</span></div>
+            <div class="stat bad"><strong>${wrong}</strong><span>Incorrectas</span></div>
+            <div class="stat"><strong>${unanswered}</strong><span>Sin responder</span></div>
+        </div>
     `;
 
     for (let i = 0; i < testQuestions.length; i++) {
@@ -505,6 +512,12 @@ function getResults() {
     const results = document.getElementById("results");
     // Calcular la puntuación primero
     const puntuacion = calcularPuntuacion();
+    // Alimenta los modos Fallos y Repaso diario (study.js); antes de generateResults, que borra las respuestas
+    registrarResultados(testQuestions
+        .map((q, i) => [q, getSelectedAnswer(i)])
+        .filter(([, respuesta]) => respuesta !== null)
+        .map(([q, respuesta]) => [q, respuesta === q.verdadera]));
+    actualizarContadores();
     try {
         // Intentar generar el HTML completo de resultados
         results.innerHTML = generateResults();
@@ -556,13 +569,12 @@ function mostrarResultadosAlmacenados() {
         const fecha = new Date(resultado.timestamp);
         const fechaFormateada = `${fecha.getDate().toString().padStart(2, '0')}-${(fecha.getMonth() + 1).toString().padStart(2, '0')}-${fecha.getFullYear()} ${fecha.getHours().toString().padStart(2, '0')}:${fecha.getMinutes().toString().padStart(2, '0')}`;
 
-        // Mostrar la fecha solo si es diferente de la anterior o si es la primera iteración
-        if (fechaAnterior !== null && fechaAnterior.toDateString() !== fecha.toDateString()) {
-            listItem.innerHTML = `<h3>${fecha.toDateString()}</h3>`;
-            resultadosContainer.appendChild(listItem);
-        } else if (fechaAnterior === null) {
-            listItem.innerHTML = `<h3>${fecha.toDateString()}</h3>`;
-            resultadosContainer.appendChild(listItem);
+        // Cabecera de día cuando cambia la fecha (en su propio <li>, antes se sobrescribía)
+        if (fechaAnterior === null || fechaAnterior.toDateString() !== fecha.toDateString()) {
+            const dayItem = document.createElement("li");
+            dayItem.className = "day";
+            dayItem.textContent = fecha.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+            resultadosContainer.appendChild(dayItem);
         }
 
         // Determinar el ícono (tick en verde o cruz en rojo) según la puntuación
@@ -570,7 +582,7 @@ function mostrarResultadosAlmacenados() {
 
         listItem.innerHTML = `
             <span class="${iconClass}">${resultado.score >= 5 ? '✔' : '✘'}</span>
-            <span>Puntuación: ${resultado.score}</span>
+            <span>Nota: ${Number(resultado.score).toFixed(2)}</span>
             <span>Duración: ${formatTime(resultado.duration)}</span>
             <span>${fechaFormateada}</span>
         `;
@@ -592,6 +604,7 @@ function finishTest() {
     // Limpiar las respuestas del usuario
     const quiz = document.getElementById("quiz");
     quiz.innerHTML = "";
+    quiz.classList.add("hidden"); // sin esto la configuración sigue oculta (ver styles.css)
 
     // Ocultar la sección de resultados
     const results = document.getElementById("results");
@@ -608,10 +621,10 @@ function finishTest() {
     document.getElementById("mostrarResultadosButton").style.display = "inline";
     const resultadosContainer = document.getElementById("resultadosContainer");
     if (resultadosContainer) {
-        resultadosContainer.style.display = "inline";
+        resultadosContainer.style.display = "";
         resultadosContainer.innerHTML = "";
     }
-
+    window.scrollTo(0, 0);
 }
 
 

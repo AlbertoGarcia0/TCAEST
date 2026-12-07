@@ -4,40 +4,78 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Test TCAE Doris</title>
+    <meta name="description" content="Tests de práctica para la oposición de TCAE: por temas o simulacros con tiempo y corrección automática.">
+    <meta name="theme-color" content="#0f766e">
     <link rel="stylesheet" type="text/css" href="styles.css">
     <link rel="icon" href="flavicon.ico" type="image/x-icon">
 </head>
 <body>
-    <h1>Test TCAE Doris</h1>
-    <label for="themeSelector">Selecciona un tema:</label>
-    <select id="themeSelector"></select>
-    <br>
-    <label for="numQuestions">Número de preguntas (entre 1 y 200):</label>
-    <input type="number" id="numQuestions" value="200" min="1" max="200"> <!-- Valor predeterminado de 30 preguntas, mínimo 1, máximo 100 -->
-    <br>
-    <label for="timeLimit">Tiempo límite (en minutos, entre 5 y 120):</label>
-    <input type="number" id="timeLimit" value="120" min="5" max="120"> <!-- Valor predeterminado de 15 minutos, mínimo 5, máximo 90 -->
-    <br>
-    <button id="startTestBtn" onclick="startTest()">Comenzar Test</button>
-    <button id="mostrarResultadosButton">Mostrar Resultados Almacenados</button>
-    <div id="quiz" class="hidden">
-        <!-- Contenido del test -->
-    </div>
-    
-    <div id="results" class="hidden">
-        <!-- Contenido de los resultados -->
-    </div>
-    <div id="catGifContainer">
-        <img id="catGif" src="" alt="Cat GIF">
-    </div>
-    <div id="resultsCon" class="hidden">
-        <ul id="resultadosContainer"></ul>
-    </div>
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">+</span>
+            <div>
+                <h1>Test TCAE Doris</h1>
+                <p class="subtitle">Practica por temas o con simulacros de examen</p>
+            </div>
+        </div>
+    </header>
 
-    <button id="getResultsBtn" onclick="getResults()" style="display: none;">Obtener Resultados</button>
-    <button id="finishTestBtn" onclick="finishTest()" style="display: none;">Finalizar Test</button>
-    <div id="floating-clock" style="display: none;"></div>
-    
+    <main class="container">
+        <section class="card setup" aria-labelledby="setupTitle">
+            <h2 id="setupTitle" class="visually-hidden">Configura tu sesión</h2>
+            <nav class="tabs" role="tablist" aria-label="Modo de estudio">
+                <button class="tab" role="tab" data-modo="test">Test</button>
+                <button class="tab" role="tab" data-modo="tarjetas">Tarjetas</button>
+                <button class="tab" role="tab" data-modo="practica">Práctica</button>
+                <button class="tab" role="tab" data-modo="fallos">Fallos <span class="badge" id="badgeFallos"></span></button>
+                <button class="tab" role="tab" data-modo="espaciada">Repaso diario <span class="badge" id="badgeHoy"></span></button>
+            </nav>
+            <p id="modoDesc" class="mode-desc"></p>
+            <div class="form-grid">
+                <div class="field field-wide" id="campoTema">
+                    <label for="themeSelector">Tema</label>
+                    <select id="themeSelector"></select>
+                </div>
+                <div class="field">
+                    <label for="numQuestions">Nº de preguntas</label>
+                    <input type="number" id="numQuestions" value="200" min="1" max="200">
+                    <small>Entre 1 y 200</small>
+                </div>
+                <div class="field" id="campoTiempo">
+                    <label for="timeLimit">Tiempo límite (min)</label>
+                    <input type="number" id="timeLimit" value="120" min="5" max="120">
+                    <small>Entre 5 y 120</small>
+                </div>
+            </div>
+            <div class="actions">
+                <button id="startTestBtn" class="btn btn-primary" onclick="empezar()">Comenzar test</button>
+                <button id="mostrarResultadosButton" class="btn btn-ghost">Ver historial</button>
+            </div>
+        </section>
+
+        <div id="quiz" class="hidden"></div>
+
+        <section id="study" class="card hidden" aria-live="polite"></section>
+
+        <div id="results" class="card hidden"></div>
+
+        <div id="catGifContainer">
+            <img id="catGif" src="" alt="GIF de un gatito según el resultado">
+        </div>
+
+        <div id="resultsCon">
+            <ul id="resultadosContainer"></ul>
+        </div>
+
+        <div class="actions actions-end">
+            <button id="getResultsBtn" class="btn btn-primary" onclick="getResults()" style="display: none;">Corregir test</button>
+            <button id="finishTestBtn" class="btn btn-ghost" onclick="finishTest()" style="display: none;">Volver al inicio</button>
+        </div>
+    </main>
+
+    <div id="floating-clock" role="timer" aria-live="off" style="display: none;"></div>
+
     <script src="script.js"></script>
+    <script src="study.js"></script>
 </body>
 </html>
