@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test TCAE Doris</title>
-    <meta name="description" content="Tests de práctica para la oposición de TCAE: por temas o simulacros con tiempo y corrección automática.">
+    <title>Test TCE Doris</title>
+    <meta name="description" content="Tests de práctica para la oposición de TCE (Técnico en Cuidados de Enfermería): por temas, simulacros, tarjetas y repaso espaciado.">
     <meta name="theme-color" content="#0f766e">
     <link rel="stylesheet" type="text/css" href="styles.css">
-    <link rel="icon" href="flavicon.ico" type="image/x-icon">
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="icon" href="flavicon.ico" type="image/x-icon" sizes="any">
 </head>
 <body>
     <header class="topbar">
         <div class="brand">
-            <span class="brand-mark" aria-hidden="true">+</span>
+            <img class="brand-mark" src="logo.svg" alt="" width="44" height="44">
             <div>
-                <h1>Test TCAE Doris</h1>
-                <p class="subtitle">Practica por temas o con simulacros de examen</p>
+                <h1><span class="wordmark">TCE</span> Doris</h1>
+                <p class="subtitle">Técnico en Cuidados de Enfermería · Preparación de oposición</p>
             </div>
         </div>
     </header>
@@ -72,6 +73,11 @@
             <button id="finishTestBtn" class="btn btn-ghost" onclick="finishTest()" style="display: none;">Volver al inicio</button>
         </div>
     </main>
+
+    <footer class="footer">
+        <img src="logo.svg" alt="" width="20" height="20">
+        <span>TCE Doris · Tu progreso se guarda solo en este navegador</span>
+    </footer>
 
     <div id="floating-clock" role="timer" aria-live="off" style="display: none;"></div>
 

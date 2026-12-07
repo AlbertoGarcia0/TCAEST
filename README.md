@@ -1,6 +1,6 @@
-# TCAEST
+# <img src="logo.svg" width="32" alt=""> TCE Doris
 
-Web de estudio para la oposición de TCAE: tests por temas y simulacros con las preguntas de `DB/`.
+Web de estudio para la oposición de TCE (Técnico en Cuidados de Enfermería): tests por temas y simulacros con las preguntas de `DB/`.
 
 ## Ejecutar
 
